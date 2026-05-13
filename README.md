@@ -53,7 +53,46 @@ The final pass assembles these components into full Next.js pages. It handles:
 
 The source code for the FigCode Orchestrator is proprietary. This repository serves as a technical overview and architectural demonstration for recruiters and collaborators.
 
-Full repository access for code review or a live demo of the generation process is available upon request for technical recruiters and engineering managers.
+To request access to the private source code for review purposes or to schedule a technical deep-dive, please contact me via email:
+
+**Email:** mailnandhu.dev@gmail.com
+
+---
+
+## System Architecture
+
+The following diagram illustrates the high-level orchestration flow between the Figma API, the Python-based LLM engine, and the generated Next.js frontend.
+
+```mermaid
+graph TD
+    A[Figma Design] -->|Figma API| B(Python Extraction Layer)
+    B -->|Raw JSON & Assets| C{LLM Orchestrator}
+    C -->|Pass 1: Analysis| D[Gemini 2.5 Pro]
+    D -->|Semantic Tokens| C
+    C -->|Pass 2: Component Generation| E[Atomic Components]
+    E -->|TypeScript & Tailwind| C
+    C -->|Pass 3: Assembly| F[Next.js App Router]
+    F -->|Final Output| G[Production Ready UI]
+```
+
+## Project Roadmap
+
+To maintain the evolution of FigCode, the following roadmap outlines planned enhancements and architectural upgrades:
+
+### Phase 1: Core Orchestration (Completed)
+- Multi-pass generation pipeline implementation.
+- Integration with Gemini 2.5 Pro for visual reasoning.
+- Atomic component extraction and Tailwind CSS styling.
+
+### Phase 2: Intelligence Upgrades (In Progress)
+- Advanced state management inference (Context API / Zustand).
+- Automatic integration of form validation logic based on UI patterns.
+- Enhanced responsive breakpoint detection using vision-based verification.
+
+### Phase 3: Ecosystem Expansion (Planned)
+- Plugin support for Framer Motion animations.
+- Multi-framework output (React Native and Vue.js).
+- CLI tool for real-time design-to-code synchronization.
 
 ---
 Developed by Nanduvamshi
