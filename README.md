@@ -95,4 +95,4 @@ To maintain the evolution of FigCode, the following roadmap outlines planned enh
 - CLI tool for real-time design-to-code synchronization.
 
 ---
-Developed by Nanduvamshi
+Developed by Nandhu
